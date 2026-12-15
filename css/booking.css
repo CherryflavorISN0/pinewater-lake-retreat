@@ -1,0 +1,50 @@
+/* booking form styling, validation messages, and estimate breakdown. */
+.booking-layout { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(270px,.85fr); gap: 28px; align-items: start; }
+.booking-panel, .booking-aside { padding: 31px; }
+.booking-panel h2, .booking-aside h2 { font-size: 1.5rem; }
+.booking-panel .small-note { max-width: 68ch; }
+fieldset { border: 1px solid #d8e3da; border-radius: 10px; padding: 18px 19px 22px; margin: 24px 0 0; min-width: 0; }
+fieldset legend { font-weight: 700; font-size: 1.07rem; padding: 0 9px; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+.form-field { min-width: 0; }
+label { display: block; margin: 0 0 7px; font-weight: 700; font-size: .95rem; }
+input, select, textarea {
+  width: 100%; min-width: 0; min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #8da99b;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  accent-color: var(--forest);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input:hover, select:hover, textarea:hover { border-color: #547b66; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: #19523b; box-shadow: 0 0 0 3px rgba(39,106,79,.12); }
+.form-actions { margin-top: 25px; }
+button.button { cursor: pointer; font: 700 .94rem/1.3 'Source Sans 3', Arial, sans-serif; }
+button.button:disabled { opacity: .63; cursor: not-allowed; box-shadow: none; }
+.price-list { margin: 20px 0; }
+.price-list > div { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #dce6dc; gap: 10px; }
+.price-list dt { font-weight: 700; }
+.price-list dd { margin: 0; white-space: nowrap; }
+.booking-aside { background: #f4f9f5; border-top: 4px solid #b9d5c4; position: sticky; top: 18px; }
+
+/* Native form constraints are supplemented with readable inline error messages. */
+.field-hint, .field-feedback { display: block; font-size: .78rem; line-height: 1.4; margin-top: 6px; }
+.field-hint { color: #53665b; }
+.field-feedback { color: #9b2929; font-weight: 700; }
+.field-feedback:empty { display: none; }
+input.has-error, select.has-error { border: 2px solid #b23131; background: #fffafa; }
+.button-secondary { border: 2px solid #486b5a; background: #fff; color: #214b3b; }
+.button-secondary:hover { background: #e7f0e9; color: #163b2b; }
+.booking-status { color: #214b3b; font-weight: 700; margin: 19px 0 0; }
+.booking-status:empty { display: none; }
+.estimate-result { margin-top: 25px; padding: 26px; background: #eff7f0; border-radius: 12px; border: 1px solid #b3d2be; }
+.estimate-result[hidden] { display: none; }
+.estimate-result h3 { font-size: 1.32rem; }
+.estimate-lines { margin: 15px 0 0; }
+.estimate-lines > div { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; border-bottom: 1px solid #cbdccd; padding: 11px 0; }
+.estimate-lines dt { font-weight: 600; }
+.estimate-lines dd { font-variant-numeric: tabular-nums; margin: 0; text-align: right; white-space: nowrap; font-weight: 700; }
+.estimate-lines .estimate-total { font-size: 1.18rem; border: 0; color: var(--forest); }
